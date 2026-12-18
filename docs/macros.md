@@ -10,9 +10,11 @@ Avant d'utiliser ces macros, certaines **caractéristiques étendues** (Addition
 
 | Clé (à saisir exactement) | Type | Où l'activer | Utilisée par |
 |---|---|---|---|
-| `scholarship` | Nombre | Fiche **Acteur** | Activités Extra-scolaires, Examens de Semestre |
-| `etu-extracurricular` | Texte | Fiche **Acteur** | Activités Extra-scolaires |
-| `battery` | Texte (valeurs : `Bon` / `Faible` / `Vide`) | Fiche **Item** (objet d'inventaire : téléphone, laptop...) | Batterie |
+| `studyfield` | Texte (« Filière(s) ») | Fiche **Acteur** | Informatif |
+| `scholarship` | Nombre (« Bonus d'études ») | Fiche **Acteur** | Activités Extra-scolaires, Examens de Semestre |
+| `etu-extracurricular` | Texte (« Activité ES Semestre ») | Fiche **Acteur** | Activités Extra-scolaires |
+| `teacher` | Texte (« Prof. (Semestre) ») | Fiche **Acteur** | Informatif |
+| `battery` | Choix (« Batterie » ; options `Bonne;Faible;Vide`) | Fiche **Item** (objet d'inventaire : téléphone, laptop...) | Batterie |
 
 ⚠️ Les clés doivent correspondre **exactement** (casse comprise) à ce que les macros attendent. Si une valeur ne se met pas à jour, vérifie en premier lieu que la clé configurée dans les Tweaks correspond bien à celle du tableau ci-dessus.
 

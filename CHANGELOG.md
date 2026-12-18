@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.1.2 — 18/12/2026
+- Caractéristiques additionnelles : ajout de `studyfield` (Filière(s), Texte) et `teacher` (Prof. (Semestre), Texte) pour les personnages ; libellé de `etu-extracurricular` : « Activité ES Semestre » ; `battery` devient un champ Choix (`Bonne;Faible;Vide`). La macro `batterie` utilise « Bonne » au lieu de « Bon ».
+
 ## 0.1.0 — 18/12/2026
 - Première version : tout ce qui existait pour ETU dans un seul module.
 - Macros `activites`, `allocation`, `signal`, `batterie`, `examens` : code repris tel quel des macros autonomes, exporté en module (`export async function run()`), installées automatiquement par le MJ dans le dossier « SWADE Arnok's ETU » (icônes `assets/icons/<clé>.png`).

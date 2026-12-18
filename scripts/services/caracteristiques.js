@@ -1,6 +1,6 @@
 /**
  * Caractéristiques additionnelles SWADE nécessaires aux macros ETU.
- * 1. Monde : les champs manquants (Bonus d'études, Activité extra-scolaire, Batterie) sont créés après confirmation du MJ ;
+ * 1. Monde : les champs manquants (Filière(s), Bonus d'études, Activité ES Semestre, Prof. (Semestre), Batterie) sont créés après confirmation du MJ ;
  *    un champ de mauvais type est seulement signalé.
  * 2. Fiches des PJ : les champs de personnage manquants sont ajoutés (après confirmation).
  *    Les objets (batterie) ne sont pas touchés : seul le MJ sait lesquels sont électroniques ;

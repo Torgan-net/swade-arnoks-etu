@@ -5,9 +5,9 @@
  * ----------------------------------------------------------------------------
  *  Cible les OBJETS de l'inventaire du personnage qui ont une Additional
  *  Stat "battery" configurée (téléphone, laptop, etc.), et gère leur niveau
- *  (Bon / Faible / Vide). Pas de suivi automatique de la durée de charge :
+ *  (Bonne / Faible / Vide). Pas de suivi automatique de la durée de charge :
  *  juste consulter, décrémenter d'un cran, ou fixer directement le niveau —
- *  la recharge (3h pour Faible→Bon, 10 min pour Vide→Faible) reste gérée
+ *  la recharge (3h pour Faible→Bonne, 10 min pour Vide→Faible) reste gérée
  *  manuellement par le MJ.
  *
  *  PRÉREQUIS : chaque objet concerné doit avoir l'Additional Stat "battery"
@@ -22,7 +22,7 @@ export async function run() {
   // 0. CONFIGURATION
   // -------------------------------------------------------------------------
   const STAT_BATTERIE = "battery";
-  const NIVEAUX = ["Vide", "Faible", "Bon"]; // ordre croissant
+  const NIVEAUX = ["Vide", "Faible", "Bonne"]; // ordre croissant
 
   // -------------------------------------------------------------------------
   // 1. THÈME VISUEL — EN STYLES EN LIGNE (la balise <style> injectée dans le
@@ -109,7 +109,7 @@ export async function run() {
   // 4. CHOIX DE L'OBJET
   // -------------------------------------------------------------------------
   const optionsObjets = objetsAvecBatterie.map(i => {
-    const niveau = i.system.additionalStats[STAT_BATTERIE].value || "Bon";
+    const niveau = i.system.additionalStats[STAT_BATTERIE].value || "Bonne";
     return etuOption(i.id, `${i.name} (${niveau})`);
   }).join("");
 
@@ -129,7 +129,7 @@ export async function run() {
   // -------------------------------------------------------------------------
   // 5. LECTURE DE L'ÉTAT ACTUEL (sur l'ITEM, pas l'acteur)
   // -------------------------------------------------------------------------
-  const niveauActuel = item.system.additionalStats[STAT_BATTERIE].value || "Bon";
+  const niveauActuel = item.system.additionalStats[STAT_BATTERIE].value || "Bonne";
 
   // -------------------------------------------------------------------------
   // 6. DIALOGUE D'ACTION
@@ -147,7 +147,7 @@ export async function run() {
         </select>`)}
       ${etuField('Si "Fixer directement le niveau"', `
         <select name="niveauForce" style="${S.select}">
-          ${etuOption("Bon", "Bon")}
+          ${etuOption("Bonne", "Bonne")}
           ${etuOption("Faible", "Faible")}
           ${etuOption("Vide", "Vide")}
         </select>`)}

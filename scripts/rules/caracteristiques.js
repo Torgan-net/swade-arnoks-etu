@@ -9,18 +9,21 @@
  * sur les fiches existantes. Les clés doivent correspondre exactement à celles des macros.
  */
 
-/** Champs de personnage (cible « actor ») et d'objet (cible « item »). */
+/** Champs de personnage (cible « actor ») et d'objet (cible « item »). Définitions relevées dans le monde d'Arnok. */
 export const CHAMPS = Object.freeze({
   actor: Object.freeze({
+    studyfield: Object.freeze({ label: "Filière(s)", dtype: "String", hasMaxValue: false, valeur: "" }),
     scholarship: Object.freeze({ label: "Bonus d'études", dtype: "Number", hasMaxValue: false, valeur: 0 }),
-    "etu-extracurricular": Object.freeze({ label: "Activité extra-scolaire", dtype: "String", hasMaxValue: false, valeur: "" })
+    "etu-extracurricular": Object.freeze({ label: "Activité ES Semestre", dtype: "String", hasMaxValue: false, valeur: "" }),
+    teacher: Object.freeze({ label: "Prof. (Semestre)", dtype: "String", hasMaxValue: false, valeur: "" })
   }),
   item: Object.freeze({
-    battery: Object.freeze({ label: "Batterie", dtype: "String", hasMaxValue: false, valeur: "Bon" })
+    // Type « Choix » de SWADE : dtype « Selection » + optionString (valeurs séparées par « ; »).
+    battery: Object.freeze({ label: "Batterie", dtype: "Selection", hasMaxValue: false, optionString: "Bonne;Faible;Vide", valeur: "Bonne" })
   })
 });
 
-const definition = ({ label, dtype, hasMaxValue }) => ({ label, dtype, hasMaxValue });
+const definition = ({ label, dtype, hasMaxValue, optionString }) => ({ label, dtype, hasMaxValue, ...(optionString ? { optionString } : {}) });
 
 /**
  * Compare le réglage du monde aux champs attendus.
