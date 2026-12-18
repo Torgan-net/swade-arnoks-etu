@@ -1,0 +1,233 @@
+/* ==========================================================================
+   ETU Sheet Theme — East Texas University (Fighting Ravens)
+   v1.0.9 — Palette bleu marine / rouge, inspirée du style de la fiche
+   officielle (encadrés de titre marine à bordure rouge, texte blanc), sans
+   reproduire de logo ou artwork protégé.
+   ========================================================================== */
+
+.etu-sheet-theme {
+  background: linear-gradient(160deg, #182948 0%, #24365f 55%, #182948 100%) !important;
+  color: #f2ede0 !important;
+}
+
+/* En-tête */
+.etu-sheet-theme .window-header,
+.etu-sheet-theme .sheet-header {
+  background: #182948 !important;
+  box-shadow: inset 0 -2px 0 0 #a02020;
+}
+
+.etu-sheet-theme .window-title,
+.etu-sheet-theme h1, .etu-sheet-theme h2, .etu-sheet-theme h3 {
+  color: #f2ede0 !important;
+}
+
+/* Onglets inactifs — couleur lisible sur le marine, distincte de l'actif */
+.etu-sheet-theme .tabs .item {
+  color: #8fa3c9 !important;
+}
+
+/* Onglet actif — texte rouge, fond neutre */
+.etu-sheet-theme .item.active,
+.etu-sheet-theme .tabs .item.active {
+  color: #e0685c !important;
+  background: transparent !important;
+}
+
+/* Champs de formulaire (hors panneaux papier) — fond translucide qui se
+   fond avec le dégradé sous-jacent au lieu d'un bloc de couleur fixe,
+   simple soulignement plutôt qu'un cadre plein */
+.etu-sheet-theme input,
+.etu-sheet-theme select,
+.etu-sheet-theme textarea {
+  background: rgba(255, 255, 255, 0.06) !important;
+  color: #f2ede0 !important;
+  box-shadow: inset 0 -1px 0 0 rgba(242, 237, 224, 0.25);
+}
+.etu-sheet-theme input:focus,
+.etu-sheet-theme select:focus,
+.etu-sheet-theme textarea:focus {
+  box-shadow: inset 0 -1px 0 0 #e0685c;
+}
+.etu-sheet-theme input:hover,
+.etu-sheet-theme select:hover {
+  background: rgba(255, 255, 255, 0.1) !important;
+}
+
+/* Cases à cocher / radio — masquage complet et radical de la case native
+   (le simple fond transparent ne suffisait pas, le rendu natif du
+   navigateur ignore souvent "background"). Le clic reste fonctionnel car
+   ces cases sont enveloppées dans un <label> parent (comportement natif
+   HTML : cliquer le label active l'input associé, même invisible/sans
+   taille). */
+.etu-sheet-theme input[type="checkbox"],
+.etu-sheet-theme input[type="radio"],
+.etu-sheet-theme .tab input[type="checkbox"], .etu-sheet-theme .tab input[type="radio"],
+.etu-sheet-theme .sheet-body input[type="checkbox"], .etu-sheet-theme .sheet-body input[type="radio"] {
+  background: transparent !important;
+  box-shadow: none !important;
+  opacity: 0 !important;
+  position: absolute !important;
+  width: 0 !important;
+  height: 0 !important;
+}
+
+.etu-sheet-theme label {
+  color: #c7cfe0 !important;
+}
+
+/* Texte de "placeholder" (ex. le mot "Archétype" affiché quand le champ est
+   vide) — par défaut gris navigateur, non thématisé jusqu'ici */
+.etu-sheet-theme input::placeholder,
+.etu-sheet-theme textarea::placeholder {
+  color: #8fa3c9 !important;
+  opacity: 1 !important;
+}
+.etu-sheet-theme .tab input::placeholder, .etu-sheet-theme .tab textarea::placeholder,
+.etu-sheet-theme .sheet-body input::placeholder, .etu-sheet-theme .sheet-body textarea::placeholder {
+  color: #8a7a5a !important;
+  opacity: 1 !important;
+}
+
+/* Blocs de contenu — fond façon cahier d'étudiant, lignes bleu marine, marge rouge */
+.etu-sheet-theme .tab,
+.etu-sheet-theme .sheet-body {
+  background-color: #f4ecd8 !important;
+  background-image:
+    linear-gradient(to right, transparent 0 37px, rgba(160,32,32,0.5) 38px, rgba(160,32,32,0.5) 39px, transparent 40px),
+    repeating-linear-gradient(to bottom, transparent 0px, transparent 26px, rgba(24,41,72,0.2) 27px);
+  color: #22293a !important;
+}
+.etu-sheet-theme .tab *,
+.etu-sheet-theme .sheet-body * {
+  color: #22293a;
+}
+/* La règle native SWADE utilise var(--item-unequipped-color), qui semble
+   non définie (déclaration invalide, barrée même sans notre module) — on
+   fournit nous-mêmes une couleur estompée explicite pour que la distinction
+   favori/non-favori soit visible. */
+.etu-sheet-theme .tab .item-unequipped,
+.etu-sheet-theme .sheet-body .item-unequipped {
+  color: #9a8f7a !important;
+  opacity: 0.6 !important;
+}
+
+/* Titres en encadré façon fiche officielle : fond marine, bordure rouge, texte blanc.
+   Couvre à la fois les h1/h2/h3 et les <header> (ex. Armes/Armures/Boucliers/
+   Consommables/Divers dans l'Inventaire, identifiés via l'inspecteur). */
+.etu-sheet-theme .tab h1, .etu-sheet-theme .tab h2, .etu-sheet-theme .tab h3, .etu-sheet-theme .tab header, .etu-sheet-theme .tab .header,
+.etu-sheet-theme .sheet-body h1, .etu-sheet-theme .sheet-body h2, .etu-sheet-theme .sheet-body h3, .etu-sheet-theme .sheet-body header, .etu-sheet-theme .sheet-body .header {
+  background: #24365f !important;
+  color: #ffffff !important;
+  box-shadow: inset 0 0 0 2px #a02020 !important;
+  padding: 4px 10px !important;
+}
+.etu-sheet-theme .tab header *, .etu-sheet-theme .sheet-body header *,
+.etu-sheet-theme .tab .header *, .etu-sheet-theme .sheet-body .header * {
+  color: #ffffff !important;
+}
+/* Compteurs (Fatigue/Blessures/Jetons) — le conteneur est déjà en display:flex
+   nativement (confirmé via l'inspecteur), donc le vrai réglage pour centrer
+   le texte verticalement est align-items, pas le padding */
+.etu-sheet-theme .tab .counter-header, .etu-sheet-theme .sheet-body .counter-header {
+  align-items: center !important;
+  padding: 6px 10px !important;
+}
+/* Bandeaux "Effets temporaires"/"Effets permanents" dans l'onglet Effets actifs */
+.etu-sheet-theme .tab .effect-header, .etu-sheet-theme .sheet-body .effect-header {
+  background: #24365f !important;
+  color: #ffffff !important;
+  box-shadow: inset 0 0 0 2px #a02020 !important;
+  padding: 4px 10px !important;
+}
+.etu-sheet-theme .tab .effect-header *, .etu-sheet-theme .sheet-body .effect-header * {
+  color: #ffffff !important;
+}
+
+/* Champs de saisie sur papier — fond plein et solide (plus de transparence,
+   qui posait problème sur Taille, les stats additionnelles éditables et le
+   dé de Richesse) */
+.etu-sheet-theme .tab input, .etu-sheet-theme .tab select, .etu-sheet-theme .tab textarea,
+.etu-sheet-theme .sheet-body input, .etu-sheet-theme .sheet-body select, .etu-sheet-theme .sheet-body textarea {
+  background: #e4d6b0 !important;
+  opacity: 1 !important;
+  color: #22293a !important;
+  box-shadow: inset 0 -1px 0 0 rgba(34, 41, 58, 0.35);
+}
+/* Éditeurs de texte enrichi (Foundry V13 <prose-mirror>) — ex. Apparence,
+   Objectifs, Historique dans l'onglet Description */
+.etu-sheet-theme .tab prose-mirror, .etu-sheet-theme .sheet-body prose-mirror,
+.etu-sheet-theme .tab prose-mirror .editor-content, .etu-sheet-theme .sheet-body prose-mirror .editor-content {
+  background: #e4d6b0 !important;
+  color: #22293a !important;
+}
+.etu-sheet-theme .tab prose-mirror *, .etu-sheet-theme .sheet-body prose-mirror * {
+  color: #22293a !important;
+}
+.etu-sheet-theme .tab input:focus, .etu-sheet-theme .tab select:focus,
+.etu-sheet-theme .sheet-body input:focus, .etu-sheet-theme .sheet-body select:focus {
+  box-shadow: inset 0 -1px 0 0 #a02020;
+}
+/* Champs désactivés/lecture seule — même fond plein, teinte légèrement
+   plus sombre pour distinguer visuellement du champ éditable */
+.etu-sheet-theme .tab input:disabled, .etu-sheet-theme .tab input[readonly],
+.etu-sheet-theme .sheet-body input:disabled, .etu-sheet-theme .sheet-body input[readonly] {
+  background: #d8c9a0 !important;
+  opacity: 1 !important;
+  color: #22293a !important;
+}
+
+/* Fatigue / Blessures — fond transparent pour laisser voir le rond dessiné
+   à la main derrière le chiffre, plutôt qu'un bloc plein qui le recouvre */
+.etu-sheet-theme .tab input[name*="wounds" i], .etu-sheet-theme .tab input[name*="fatigue" i],
+.etu-sheet-theme .sheet-body input[name*="wounds" i], .etu-sheet-theme .sheet-body input[name*="fatigue" i] {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+/* Labels et liens de jet (rollable) — contraste adapté au fond papier clair */
+.etu-sheet-theme .tab label, .etu-sheet-theme .sheet-body label {
+  color: #4a3f2f !important;
+}
+.etu-sheet-theme .tab .rollable, .etu-sheet-theme .sheet-body .rollable {
+  color: #a02020 !important;
+}
+.etu-sheet-theme .tab .rollable:hover, .etu-sheet-theme .sheet-body .rollable:hover {
+  color: #24365f !important;
+}
+
+/* Boutons / liens de jet (hors panneaux papier) */
+.etu-sheet-theme button,
+.etu-sheet-theme .rollable {
+  color: #f2ede0;
+}
+.etu-sheet-theme button:hover,
+.etu-sheet-theme .rollable:hover {
+  color: #e0685c;
+}
+
+/* Caractéristiques additionnelles (additional-stats) — élargir la zone de
+   saisie en réduisant l'espace pris par le label, scopé uniquement à ce
+   bloc pour ne pas affecter d'autres formulaires de la fiche */
+.etu-sheet-theme .tab .additional-stats .form-group {
+  align-items: center !important;
+}
+.etu-sheet-theme .tab .additional-stats .form-group label {
+  flex: 0 0 190px !important;
+  min-width: 190px !important;
+  max-width: 190px !important;
+}
+.etu-sheet-theme .tab .additional-stats .form-fields {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+}
+.etu-sheet-theme .tab .additional-stats .form-fields input {
+  width: 100% !important;
+  box-sizing: border-box !important;
+  text-align: left !important;
+}
+/* Filet de sécurité : alignement à gauche même si la structure diffère
+   légèrement de .form-fields input (au cas où) */
+.etu-sheet-theme .tab .additional-stats input {
+  text-align: left !important;
+}

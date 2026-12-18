@@ -1,0 +1,39 @@
+<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="etuGlow" cx="50%" cy="40%" r="65%">
+      <stop offset="0%" stop-color="#c9a227" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#c9a227" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <circle cx="100" cy="100" r="95" fill="url(#etuGlow)"/>
+  <circle cx="100" cy="100" r="88" fill="none" stroke="#c9a227" stroke-width="2" opacity="0.5"/>
+
+  <!-- Corps du corbeau, silhouette stylisée -->
+  <g fill="#151010" stroke="#c9a227" stroke-width="1.5">
+    <path d="M100 55
+             C 78 55, 62 72, 60 95
+             C 59 108, 64 118, 72 126
+             L 66 150
+             L 80 140
+             L 84 152
+             L 96 138
+             C 100 140, 104 140, 108 138
+             L 120 152
+             L 124 140
+             L 138 150
+             L 132 126
+             C 140 118, 145 108, 144 95
+             C 142 72, 126 55, 100 55 Z"/>
+    <!-- Aile gauche déployée -->
+    <path d="M62 95 C 40 90, 20 100, 8 122 C 26 118, 40 118, 58 112 Z"/>
+    <!-- Aile droite déployée -->
+    <path d="M142 95 C 164 90, 184 100, 196 122 C 178 118, 164 118, 146 112 Z"/>
+    <!-- Bec -->
+    <path d="M92 78 L 70 82 L 92 88 Z"/>
+  </g>
+  <!-- Oeil -->
+  <circle cx="100" cy="80" r="3.5" fill="#c9a227"/>
+
+  <text x="100" y="185" text-anchor="middle" font-family="Georgia, serif" font-size="14"
+        letter-spacing="3" fill="#c9a227">E T U</text>
+</svg>
