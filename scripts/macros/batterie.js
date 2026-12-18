@@ -101,7 +101,7 @@ export async function run() {
 
   const objetsAvecBatterie = actor.items.filter(i => i.system?.additionalStats?.[STAT_BATTERIE] !== undefined);
   if (!objetsAvecBatterie.length) {
-    notify("warn", `Aucun objet avec l'Additional Stat "${STAT_BATTERIE}" trouvé dans l'inventaire de ${actor.name}.`);
+    notify("info", `${actor.name} n'a aucun objet éligible : aucun appareil de son inventaire n'a la caractéristique « Batterie ». Le MJ l'active sur la fiche des objets concernés (téléphone, laptop…).`);
     return;
   }
 

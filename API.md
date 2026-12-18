@@ -1,4 +1,4 @@
-# API de SAE (v0.1.0)
+# API de SAE (v0.1.1)
 
 `game.modules.get("swade-arnoks-etu").api`, alias `SAE`. Hook : `swade-arnoks-etu.ready`.
 

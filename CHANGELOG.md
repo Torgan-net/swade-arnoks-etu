@@ -7,3 +7,6 @@
 - Thème de fiche Fighting Ravens : reprise d'etu-sheet-theme 1.0.35.
 - Avertissement du MJ si `etu-relations` ou `etu-sheet-theme` reste actif (déclarés en conflit).
 - Caractéristiques additionnelles SWADE : au démarrage, le MJ actif vérifie que `scholarship` (Bonus d'études, Nombre), `etu-extracurricular` (Activité extra-scolaire, Texte) et `battery` (Batterie, Texte, objets) existent dans le réglage `swade.settingFields` ; les manquantes sont créées après confirmation, puis ajoutées aux fiches des PJ qui ne les ont pas. Les fiches d'objets ne sont pas modifiées (le champ Batterie se coche dans la fiche de l'objet). Un champ de mauvais type est seulement signalé. Vérification manuelle : `SAE.verifier()`.
+
+## 0.1.1 — 18/12/2026
+- `batterie` : sans objet éligible, la macro affiche un message d'information (aucun appareil du personnage n'a la caractéristique « Batterie ») au lieu d'un avertissement ; elle n'ajoute rien aux objets, le MJ active le champ sur les objets concernés.
